@@ -2,6 +2,7 @@
   "name": "event-driven-test-template",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Template de testes orientados a eventos com Playwright (e-commerce, banco e fórum mockados com localStorage).",
   "scripts": {
     "start": "http-server app -p 5173 -c-1 --silent",

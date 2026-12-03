@@ -2,6 +2,7 @@
 
 [![Deploy no GitHub Pages](https://github.com/caioandrian/event-driven-test/actions/workflows/pages.yml/badge.svg)](https://github.com/caioandrian/event-driven-test/actions/workflows/pages.yml)
 [![Testes Playwright](https://github.com/caioandrian/event-driven-test/actions/workflows/tests.yml/badge.svg)](https://github.com/caioandrian/event-driven-test/actions/workflows/tests.yml)
+[![Licença: MIT](https://img.shields.io/github/license/caioandrian/event-driven-test)](LICENSE)
 
 **🔗 Demo ao vivo:** https://caioandrian.github.io/event-driven-test/ · [Relatório Playwright](https://caioandrian.github.io/event-driven-test/#playwright)
 
@@ -92,3 +93,7 @@ git add app/report/results.json && git commit -m "chore: atualiza report" && git
 ```
 
 Execuções parciais (`npx playwright test tests/bank.spec.js`, `--grep`, `--repeat-each`) **não** sobrescrevem o report.
+
+## Licença
+
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
