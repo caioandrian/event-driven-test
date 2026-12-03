@@ -19,6 +19,7 @@ test.describe('Relatório', () => {
     await page.route('**/report/results.json', (route) => route.fulfill({ json: fakeReport }));
     await app.tab('playwright');
 
+    await expect(page.getByText('Log de eventos (broker mock)')).toBeHidden();
     await expect(page.getByTestId('report-status')).toHaveText('FALHOU');
     await expect(page.getByTestId('report-passed')).toHaveText('1');
     await expect(page.getByTestId('report-failed')).toHaveText('1');

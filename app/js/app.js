@@ -32,7 +32,10 @@ function render() {
 function showTab(name) {
   document.querySelectorAll('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== name));
   document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
-  if (name === 'playwright') Report.load();
+  const isReport = name === 'playwright';
+  document.querySelector('aside').hidden = isReport; // relatório não exibe o log de eventos
+  document.body.classList.toggle('no-log', isReport);
+  if (isReport) Report.load();
 }
 
 document.addEventListener('click', (ev) => {

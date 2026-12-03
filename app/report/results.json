@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-03T12:38:35.041Z",
+  "generatedAt": "2026-12-03T12:44:57.865Z",
   "status": "passed",
-  "duration": 10302,
+  "duration": 9541,
   "totals": {
     "total": 17,
     "passed": 17,
@@ -16,11 +16,11 @@
       "suite": "Banco",
       "title": "Mensagem reentregue pela infraestrutura é descartada",
       "status": "passed",
-      "duration": 1743,
+      "duration": 2054,
       "retries": 0,
       "tested": "A fila de mensagens entrega a mesma mensagem de transferência (R$ 50) duas vezes, situação comum em sistemas distribuídos.",
       "expected": "A cópia repetida é descartada automaticamente e Alice é debitada uma única vez (R$ 950).",
-      "obtained": "Comportamento conforme o esperado (1.7s).",
+      "obtained": "Comportamento conforme o esperado (2.1s).",
       "technicalError": null
     },
     {
@@ -29,11 +29,11 @@
       "suite": "Banco",
       "title": "Transferência acima do saldo é recusada",
       "status": "passed",
-      "duration": 2099,
+      "duration": 2174,
       "retries": 0,
       "tested": "Alice (saldo R$ 1000) tenta transferir R$ 5000 para Bob.",
       "expected": "A transferência é marcada como FALHOU por \"Saldo insuficiente\" e nenhum saldo muda.",
-      "obtained": "Comportamento conforme o esperado (2.1s).",
+      "obtained": "Comportamento conforme o esperado (2.2s).",
       "technicalError": null
     },
     {
@@ -42,11 +42,11 @@
       "suite": "Banco",
       "title": "A mesma transferência enviada duas vezes só é cobrada uma vez",
       "status": "passed",
-      "duration": 1929,
+      "duration": 2447,
       "retries": 0,
       "tested": "Um outro sistema envia por engano o mesmo pedido de transferência de R$ 100 duas vezes.",
       "expected": "O dinheiro sai da conta de Alice apenas uma vez (R$ 900) e a segunda solicitação é ignorada.",
-      "obtained": "Comportamento conforme o esperado (1.9s).",
+      "obtained": "Comportamento conforme o esperado (2.4s).",
       "technicalError": null
     },
     {
@@ -55,11 +55,11 @@
       "suite": "Banco",
       "title": "Transferência válida debita e credita os valores corretos",
       "status": "passed",
-      "duration": 2661,
+      "duration": 2609,
       "retries": 0,
       "tested": "Alice (saldo R$ 1000) transfere R$ 200 para Bob (saldo R$ 500).",
       "expected": "Alice fica com R$ 800, Bob com R$ 700, e as etapas acontecem na ordem certa: pedido → débito → conclusão.",
-      "obtained": "Comportamento conforme o esperado (2.7s).",
+      "obtained": "Comportamento conforme o esperado (2.6s).",
       "technicalError": null
     },
     {
@@ -68,10 +68,23 @@
       "suite": "Banco",
       "title": "Crédito sem uma transferência correspondente é bloqueado",
       "status": "passed",
-      "duration": 1260,
+      "duration": 1187,
       "retries": 0,
       "tested": "Chega uma mensagem de crédito de R$ 999 para Bob sem que exista uma transferência que a originou (mensagem fora de ordem ou fraudulenta).",
       "expected": "A mensagem é rejeitada e o saldo de Bob continua R$ 500.",
+      "obtained": "Comportamento conforme o esperado (1.2s).",
+      "technicalError": null
+    },
+    {
+      "area": "Fórum",
+      "file": "tests/forum.spec.js",
+      "suite": "Fórum",
+      "title": "Resposta de outra pessoa notifica o autor do tópico",
+      "status": "passed",
+      "duration": 1267,
+      "retries": 0,
+      "tested": "Bruno responde ao tópico criado por Ana (usuária logada).",
+      "expected": "Ana recebe 1 notificação na hora (sino com \"1\") e a resposta aparece no tópico.",
       "obtained": "Comportamento conforme o esperado (1.3s).",
       "technicalError": null
     },
@@ -81,24 +94,11 @@
       "suite": "Fórum",
       "title": "Responder o próprio tópico não gera notificação",
       "status": "passed",
-      "duration": 1543,
+      "duration": 1419,
       "retries": 0,
       "tested": "Ana responde ao seu próprio tópico.",
       "expected": "A resposta é publicada, mas Ana NÃO recebe notificação (sino continua \"0\").",
-      "obtained": "Comportamento conforme o esperado (1.5s).",
-      "technicalError": null
-    },
-    {
-      "area": "Fórum",
-      "file": "tests/forum.spec.js",
-      "suite": "Fórum",
-      "title": "Resposta de outra pessoa notifica o autor do tópico",
-      "status": "passed",
-      "duration": 1812,
-      "retries": 0,
-      "tested": "Bruno responde ao tópico criado por Ana (usuária logada).",
-      "expected": "Ana recebe 1 notificação na hora (sino com \"1\") e a resposta aparece no tópico.",
-      "obtained": "Comportamento conforme o esperado (1.8s).",
+      "obtained": "Comportamento conforme o esperado (1.4s).",
       "technicalError": null
     },
     {
@@ -107,11 +107,11 @@
       "suite": "Fórum",
       "title": "Cliques rápidos em \"curtir\" terminam com a contagem correta",
       "status": "passed",
-      "duration": 1665,
+      "duration": 1528,
       "retries": 0,
       "tested": "O usuário clica 3 vezes seguidas no botão de curtir (curtir, descurtir, curtir).",
       "expected": "O tópico termina curtido, com exatamente 1 curtida.",
-      "obtained": "Comportamento conforme o esperado (1.7s).",
+      "obtained": "Comportamento conforme o esperado (1.5s).",
       "technicalError": null
     },
     {
@@ -120,11 +120,11 @@
       "suite": "Fórum",
       "title": "Novo tópico é publicado na lista",
       "status": "passed",
-      "duration": 1275,
+      "duration": 1039,
       "retries": 0,
       "tested": "O usuário cria um tópico chamado \"Dúvida sobre Playwright\".",
       "expected": "O novo tópico aparece na lista do fórum.",
-      "obtained": "Comportamento conforme o esperado (1.3s).",
+      "obtained": "Comportamento conforme o esperado (1.0s).",
       "technicalError": null
     },
     {
@@ -133,37 +133,11 @@
       "suite": "Relatório",
       "title": "Aba \"Playwright\" exibe o resumo e os casos de teste",
       "status": "passed",
-      "duration": 1309,
+      "duration": 1178,
       "retries": 0,
       "tested": "O usuário abre a aba \"Playwright\" com um relatório de exemplo (1 caso aprovado e 1 reprovado).",
       "expected": "A aba mostra o resultado geral, os totais (1 passou, 1 falhou) e cada caso abre e fecha mostrando o que foi testado, o esperado e o obtido.",
-      "obtained": "Comportamento conforme o esperado (1.3s).",
-      "technicalError": null
-    },
-    {
-      "area": "Resiliência",
-      "file": "tests/resilience.spec.js",
-      "suite": "Resiliência",
-      "title": "Notificação aparece também em outra aba aberta do navegador",
-      "status": "passed",
-      "duration": 1890,
-      "retries": 0,
-      "tested": "Ana está com o fórum aberto em duas abas. Carla responde ao tópico dela pela primeira aba.",
-      "expected": "A segunda aba também mostra a notificação e a resposta, sem precisar recarregar.",
-      "obtained": "Comportamento conforme o esperado (1.9s).",
-      "technicalError": null
-    },
-    {
-      "area": "Fórum",
-      "file": "tests/forum.spec.js",
-      "suite": "Fórum",
-      "title": "Aviso \"está digitando...\" aparece e desaparece sozinho",
-      "status": "passed",
-      "duration": 3326,
-      "retries": 0,
-      "tested": "Carla começa a digitar uma resposta em outro computador.",
-      "expected": "Aparece \"Carla está digitando...\" e o aviso some sozinho poucos segundos depois que ela para.",
-      "obtained": "Comportamento conforme o esperado (3.3s).",
+      "obtained": "Comportamento conforme o esperado (1.2s).",
       "technicalError": null
     },
     {
@@ -172,11 +146,37 @@
       "suite": "Resiliência",
       "title": "Ações feitas sem internet são concluídas quando a conexão volta",
       "status": "passed",
-      "duration": 1365,
+      "duration": 1351,
       "retries": 0,
       "tested": "A internet cai e o cliente adiciona um produto ao carrinho; depois a conexão é restabelecida.",
       "expected": "Enquanto offline aparece um aviso e a ação fica em espera; ao reconectar, o carrinho passa a mostrar 1 item.",
       "obtained": "Comportamento conforme o esperado (1.4s).",
+      "technicalError": null
+    },
+    {
+      "area": "Resiliência",
+      "file": "tests/resilience.spec.js",
+      "suite": "Resiliência",
+      "title": "Notificação aparece também em outra aba aberta do navegador",
+      "status": "passed",
+      "duration": 1649,
+      "retries": 0,
+      "tested": "Ana está com o fórum aberto em duas abas. Carla responde ao tópico dela pela primeira aba.",
+      "expected": "A segunda aba também mostra a notificação e a resposta, sem precisar recarregar.",
+      "obtained": "Comportamento conforme o esperado (1.6s).",
+      "technicalError": null
+    },
+    {
+      "area": "Fórum",
+      "file": "tests/forum.spec.js",
+      "suite": "Fórum",
+      "title": "Aviso \"está digitando...\" aparece e desaparece sozinho",
+      "status": "passed",
+      "duration": 2868,
+      "retries": 0,
+      "tested": "Carla começa a digitar uma resposta em outro computador.",
+      "expected": "Aparece \"Carla está digitando...\" e o aviso some sozinho poucos segundos depois que ela para.",
+      "obtained": "Comportamento conforme o esperado (2.9s).",
       "technicalError": null
     },
     {
@@ -185,11 +185,11 @@
       "suite": "Loja virtual",
       "title": "Adicionar produto atualiza o contador do carrinho",
       "status": "passed",
-      "duration": 1893,
+      "duration": 1027,
       "retries": 0,
       "tested": "O cliente clica em \"Adicionar\" no produto Camiseta.",
       "expected": "O ícone do carrinho passa a mostrar 1 item, sem recarregar a página.",
-      "obtained": "Comportamento conforme o esperado (1.9s).",
+      "obtained": "Comportamento conforme o esperado (1.0s).",
       "technicalError": null
     },
     {
@@ -198,11 +198,11 @@
       "suite": "Loja virtual",
       "title": "Finalizar compra aciona pagamento, estoque e e-mail do mesmo pedido",
       "status": "passed",
-      "duration": 1785,
+      "duration": 1462,
       "retries": 0,
       "tested": "O cliente compra uma Camiseta. O pedido é repassado aos serviços de pagamento, estoque e e-mail, todos identificados pelo mesmo número de rastreio.",
       "expected": "Pagamento aprovado, estoque reservado, e-mail enfileirado, pedido CONFIRMADO e estoque da Camiseta reduzido de 10 para 9.",
-      "obtained": "Comportamento conforme o esperado (1.8s).",
+      "obtained": "Comportamento conforme o esperado (1.5s).",
       "technicalError": null
     },
     {
@@ -211,11 +211,11 @@
       "suite": "Loja virtual",
       "title": "Pedido com produto esgotado é recusado sem mexer no estoque",
       "status": "passed",
-      "duration": 2153,
+      "duration": 1535,
       "retries": 0,
       "tested": "O cliente tenta comprar uma Camiseta junto com uma Caneca que está esgotada.",
       "expected": "O pedido é RECUSADO por \"Estoque indisponível\" e o estoque da Camiseta continua 10.",
-      "obtained": "Comportamento conforme o esperado (2.2s).",
+      "obtained": "Comportamento conforme o esperado (1.5s).",
       "technicalError": null
     },
     {
@@ -224,11 +224,11 @@
       "suite": "Loja virtual",
       "title": "Clique duplo em \"Finalizar compra\" não gera pedido duplicado",
       "status": "passed",
-      "duration": 2131,
+      "duration": 1589,
       "retries": 0,
       "tested": "O cliente clica duas vezes seguidas, rapidamente, no botão \"Finalizar compra\".",
       "expected": "Apenas UM pedido é criado e cobrado.",
-      "obtained": "Comportamento conforme o esperado (2.1s).",
+      "obtained": "Comportamento conforme o esperado (1.6s).",
       "technicalError": null
     }
   ]

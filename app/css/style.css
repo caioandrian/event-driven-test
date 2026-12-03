@@ -43,3 +43,4 @@ details.case dd { margin: 2px 0 0; }
 details.case.st-failed .obtained { color: #c92a2a; font-weight: 600; }
 details.tech { margin: 4px 12px 12px; font-size: 13px; } details.tech summary { cursor: pointer; color: #3b5bdb; }
 details.tech pre { white-space: pre-wrap; background: #f6f7f9; padding: 8px; border-radius: 4px; font-size: 12px; }
+body.no-log { grid-template-columns: 1fr; }
