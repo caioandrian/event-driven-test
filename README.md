@@ -1,5 +1,7 @@
 # Template — Testes Orientados a Eventos (Playwright)
 
+[![Deploy no GitHub Pages](https://github.com/caioandrian/event-driven-test/actions/workflows/pages.yml/badge.svg)](https://github.com/caioandrian/event-driven-test/actions/workflows/pages.yml)
+
 **🔗 Demo ao vivo:** https://caioandrian.github.io/event-driven-test/ · [Relatório Playwright](https://caioandrian.github.io/event-driven-test/#playwright)
 
 Demo funcional de **Event-Driven Testing** com 3 mini-apps em abas (🛒 Loja, 🏦 Banco, 💬 Fórum).
