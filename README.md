@@ -1,5 +1,7 @@
 # Template — Testes Orientados a Eventos (Playwright)
 
+**🔗 Demo ao vivo:** https://caioandrian.github.io/event-driven-test/ · [Relatório Playwright](https://caioandrian.github.io/event-driven-test/#playwright)
+
 Demo funcional de **Event-Driven Testing** com 3 mini-apps em abas (🛒 Loja, 🏦 Banco, 💬 Fórum).
 Não há servidor nem banco: o "backend" é um **broker de eventos mock** em JS e o estado vive no **localStorage**,
 zerado antes de cada teste.
